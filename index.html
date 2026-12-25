@@ -1,148 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Shadow Chase by Daksh — a 20-level arcade game where you escape an AI-powered robot using smart pathfinding.">
-<meta name="theme-color" content="#080d1b">
-<meta property="og:title" content="AI Shadow Chase by Daksh">
-<meta property="og:description" content="Escape the AI Shadow across 20 levels. A strategy survival game by Daksh Kumar.">
-<meta property="og:image" content="logo.png">
-<link rel="icon" type="image/png" href="logo.png">
-<title>AI Shadow Chase by Daksh</title>
-<style>
-:root{--bg:#080d1b;--panel:#111b31;--panel2:#17243e;--line:#2b3b5e;--cyan:#72f1e5;--blue:#48b7ff;--purple:#a78bfa;--gold:#ffd166;--pink:#ff6598;--text:#f4f7ff;--muted:#9eacc8;--green:#71e6a4}
-*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#1b3157 0%,#0c1428 42%,#080d1b 78%);padding:18px 14px 34px}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}.shell{max-width:1120px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 16px;max-width:1050px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#173b61,#171c42);border:1px solid #44608c;box-shadow:0 0 24px #39c6ff25;font-size:25px}.brand h1{font-size:clamp(20px,4vw,30px);letter-spacing:.04em;margin:0;line-height:1.1}.brand h1 span{color:var(--cyan)}.byline{color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:.13em;text-transform:uppercase}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.small-btn,.main-btn{border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);background:#182540;transition:.18s}.small-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.game-card,.side-card{background:linear-gradient(180deg,#14213aee,#0f192dee);border:1px solid #2c3d61;border-radius:22px;box-shadow:0 18px 55px #0005}.game-card{padding:16px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.stat{background:linear-gradient(145deg,#1b2d4d,#15233d);border:1px solid #2d426a;border-radius:14px;padding:10px 8px;text-align:center;min-width:0}.stat label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.stat strong{display:block;font-size:clamp(17px,3vw,25px);margin-top:4px;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}.board-wrap{position:relative;max-width:720px;margin:auto;padding:8px;border-radius:17px;background:linear-gradient(135deg,#253a60,#10213d);border:1px solid #405b87}.board-wrap:before{content:"";position:absolute;inset:0;border-radius:17px;pointer-events:none;box-shadow:inset 0 0 35px #35bdfb12}canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:none;background:#101b30;outline:none}.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 8px}.main-btn{font-weight:800;background:linear-gradient(135deg,#72f1e5,#49c7da);color:#071525;border:0;box-shadow:0 6px 18px #55dfd422}.main-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.main-btn.purple{background:linear-gradient(135deg,#b69aff,#8c70eb);color:#130d2d}.main-btn.orange{background:linear-gradient(135deg,#ffd487,#ffae62);color:#321b08}.main-btn.ghost{background:#1a2945;border:1px solid #3a4f77;color:var(--text);box-shadow:none}.message{min-height:26px;text-align:center;color:var(--cyan);font-weight:750;font-size:14px;padding:5px}.dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,46px);gap:7px;justify-content:center;margin:10px auto 2px;user-select:none}.dpad button{border:1px solid #42618d;background:#1a2c4b;color:#dffcff;border-radius:12px;font-size:20px;font-weight:900;touch-action:manipulation}.dpad button:active{background:#296b83}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.mobile-hint{display:none;color:var(--muted);font-size:11px;text-align:center;margin-top:7px}.side{display:grid;gap:12px}.side-card{padding:15px}.side-card h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#d9e6ff;margin:0 0 12px}.ai-state{border:1px solid #36527c;background:#0c1730;border-radius:13px;padding:12px;color:var(--cyan);font-size:13px;line-height:1.5}.ai-pulse{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);margin-right:7px}.meter-row{display:flex;justify-content:space-between;gap:10px;padding:9px 1px;border-bottom:1px solid #263756;font-size:12px;color:var(--muted)}.meter-row strong{color:#f2f6ff;font-variant-numeric:tabular-nums}.meter-row:last-child{border-bottom:0}.mission{font-size:13px;color:#c5d2e9;line-height:1.65}.mission b{color:var(--gold)}.legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:8px 0 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.footer{text-align:center;color:#7182a2;font-size:11px;margin-top:16px}.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:#030817df;backdrop-filter:blur(8px);z-index:10}.modal{width:min(100%,470px);background:linear-gradient(155deg,#1d3154,#101a30);border:1px solid #526b98;border-radius:23px;padding:25px;box-shadow:0 25px 90px #0009;text-align:center}.modal-icon{font-size:42px}.modal-logo{display:block;width:min(180px,60%);aspect-ratio:1;object-fit:contain;margin:0 auto 10px;border-radius:18px;background:#05070d;border:1px solid #526b98}.modal h2{margin:8px 0;color:var(--cyan);font-size:25px}.modal p{color:#bfcee7;line-height:1.65;font-size:14px}.modal .main-btn{margin-top:8px;min-width:170px}.hidden{display:none!important}.level-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}.level-pills span{border:1px solid #3b5077;border-radius:999px;padding:5px 9px;color:#c7d5ee;font-size:11px}.progress{height:7px;background:#263653;border-radius:99px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}.side-note{font-size:11px;color:#8394b5;line-height:1.55;margin:10px 0 0}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side-card:last-child{grid-column:1/-1}}
-@media(max-width:520px){body{padding:10px 8px 25px}.topbar{align-items:flex-start}.top-actions .small-btn{padding:8px 10px;font-size:12px}.logo{width:40px;height:40px}.brand h1{font-size:19px}.byline{font-size:9px}.game-card{padding:10px;border-radius:17px}.stats{gap:6px}.stat{padding:8px 4px;border-radius:11px}.stat label{font-size:9px}.stat strong{font-size:18px}.board-wrap{padding:4px;border-radius:13px}.side{grid-template-columns:1fr}.side-card:last-child{grid-column:auto}.mobile-hint{display:block}.controls{gap:6px}.main-btn{padding:10px 11px;font-size:12px}.dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,43px)}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shadow Chase | By Daksh</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d1b;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #10182b;
+            border-bottom: 1px solid #26334d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        header span {
+            color: #35d9ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: radial-gradient(circle, #16294c, #080d1b 70%);
+        }
+
+        .tag {
+            color: #35d9ff;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 70px);
+        
+            margin: 22px 0;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: #35d9ff;
+        }
+
+        .hero p {
+            color: #b5c0d5;
+            font-size: 18px;
+            max-width: 620px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .play-button {
+            display: inline-block;
+            background: #35d9ff;
+            color: #07101e;
+            padding: 16px 38px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .play-button:hover {
+            background: white;
+            transform: scale(1.04);
+        }
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #121d33;
+            border: 1px solid #263b5c;
+            padding: 28px;
+            border-radius: 14px;
+            width: 250px;
+        }
+
+        .card h3 {
+            color: #35d9ff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #b5c0d5;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8997ad;
+            border-top: 1px solid #26334d;
+        }
+    </style>
 </head>
+
 <body>
-<div class="shell">
- <div class="topbar">
-  <div class="brand"><div class="logo">👾</div><div><h1>AI SHADOW <span>CHASE</span></h1><div class="byline">A strategy survival game · by Daksh</div></div></div>
-  <div class="top-actions"><button class="small-btn" id="soundBtn" type="button">🔊 Sound: On</button><button class="small-btn" id="helpBtn" type="button">? How to play</button></div>
- </div>
- <div class="layout">
-  <main class="game-card">
-   <section class="stats" aria-label="Game statistics">
-    <div class="stat"><label>Level</label><strong id="levelValue">01 / 20</strong></div>
-    <div class="stat"><label>Score</label><strong id="scoreValue">0000</strong></div>
-    <div class="stat"><label>Lives</label><strong id="livesValue">♥ ♥ ♥</strong></div>
-    <div class="stat"><label>Time</label><strong id="timeValue">00:00</strong></div>
-   </section>
-   <div class="board-wrap"><canvas id="gameCanvas" width="720" height="720" tabindex="0" aria-label="Game board. Use arrow keys or WASD to move."></canvas></div>
-   <div class="legend"><span><i style="background:#48caff"></i>You</span><span><i style="background:#ff5f91"></i>AI Shadow</span><span><i style="background:#ffd166"></i>Energy coin</span><span><i style="background:#71e6a4"></i>Exit</span><span><i style="background:#9b82f5"></i>AI search</span></div>
-   <div class="controls"><button class="main-btn" id="startBtn" type="button">▶ Start game</button><button class="main-btn purple" id="pauseBtn" type="button">Ⅱ Pause</button><button class="main-btn orange" id="newBtn" type="button">↻ Restart</button></div>
-   <div class="message" id="message">Collect every energy coin, then reach the exit. Watch out for the AI!</div>
-   <div class="dpad" aria-label="Touch movement controls"><button class="up" data-move="up" aria-label="Move up">▲</button><button class="left" data-move="left" aria-label="Move left">◀</button><button class="down" data-move="down" aria-label="Move down">▼</button><button class="right" data-move="right" aria-label="Move right">▶</button></div>
-   <div class="mobile-hint">On phone: use the arrow buttons above. On laptop: use ← ↑ → ↓ or W A S D.</div>
-  </main>
-  <aside class="side">
-   <section class="side-card"><h2>🧠 AI control room</h2><div class="ai-state" id="aiState"><span class="ai-pulse"></span>AI is standing by. Start the game to activate the chase.</div><div class="meter-row"><span>AI algorithm</span><strong>BFS pathfinding</strong></div><div class="meter-row"><span>Cells explored</span><strong id="exploredValue">0</strong></div><div class="meter-row"><span>Distance to player</span><strong id="distanceValue">—</strong></div><div class="meter-row"><span>AI move frequency</span><strong id="frequencyValue">Continuous chase</strong></div><div class="progress"><i id="progressBar"></i></div><p class="side-note">The AI continuously searches the walkable grid and moves along its shortest route—even when you stand still.</p></section>
-   <section class="side-card"><h2>🎯 Current mission</h2><p class="mission">Collect all <b>energy coins</b>, avoid the Shadow, and reach the glowing exit. You have three lives. Each level adds a new challenge.</p><div class="meter-row"><span>Coins collected</span><strong id="coinValue">0 / 3</strong></div><div class="meter-row"><span>Moves made</span><strong id="movesValue">0</strong></div><div class="meter-row"><span>Best score</span><strong id="bestValue">0</strong></div></section>
-   <section class="side-card"><h2>⚡ Level challenge</h2><div class="level-pills"><span>01–05 · Rookie</span><span>06–10 · Skilled</span><span>11–15 · Expert</span><span>16–20 · Extreme</span></div><p class="mission" id="levelHint">The AI keeps moving even when you stand still. Keep escaping!</p></section>
-  </aside>
- </div>
- <div class="footer">AI SHADOW CHASE BY DAKSH · Made with HTML, CSS & JavaScript · No photo uploads or external services needed</div>
-</div>
-<div class="overlay" id="overlay"><div class="modal"><img class="modal-logo" src="logo.png" alt="AI Shadow Chase logo — by Daksh, Unnati and Riya"><div class="modal-icon">👾</div><h2 id="modalTitle">AI SHADOW CHASE</h2><p id="modalText">A clever robot is hunting you. Collect every energy coin, find the exit, and survive all 20 levels. The AI uses Breadth-First Search (BFS) to calculate a shortest path to you.</p><div class="level-pills"><span>20 levels</span><span>3 lives</span><span>AI pathfinding</span></div><button class="main-btn" id="modalBtn" type="button">Start the chase</button></div></div>
-<script>
-(()=>{
-'use strict';
-const $=id=>document.getElementById(id), canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
-const dirs=[[0,-1],[0,1],[-1,0],[1,0]];
-const directionNames=['up','down','left','right'];
-let level=1,score=0,lives=3,seconds=0,moves=0,size=13,grid=[],player={r:1,c:1},enemy={r:1,c:1},enemyHome={r:1,c:1},coins=new Set(),aiVisited=new Set(),aiPath=[],started=false,paused=false,gameEnded=false,animating=false,moveBeat=0,aiSteps=0,soundOn=false,lastMoveAt=0,timer=null,enemyTimer=null,audioCtx=null,cell=40,offsetX=0,offsetY=0;
-let best=Number(localStorage.getItem('shadowChaseBest')||0);
-let modalAction='start';
-const key=p=>`${p.r},${p.c}`,same=(a,b)=>a.r===b.r&&a.c===b.c;
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function moveFrequency(){return level<=5?2:level<=15?2:1;}
-function mazeSize(){return 13+2*Math.floor((level-1)/4);}
-function rand(a){return a[Math.floor(Math.random()*a.length)];}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function makeMaze(n){
- const g=Array.from({length:n},()=>Array(n).fill(1)),stack=[{r:1,c:1}];g[1][1]=0;
- while(stack.length){const p=stack[stack.length-1],opts=shuffle(dirs.map(([dr,dc])=>({r:p.r+dr*2,c:p.c+dc*2,dr,dc})));let carved=false;
-  for(const q of opts){if(q.r>0&&q.r<n-1&&q.c>0&&q.c<n-1&&g[q.r][q.c]===1){g[p.r+q.dr][p.c+q.dc]=0;g[q.r][q.c]=0;stack.push({r:q.r,c:q.c});carved=true;break;}}
-  if(!carved)stack.pop();
- }
- // Open extra walls to make loops and give the player multiple escape routes.
- let opened=0,tries=0,target=Math.floor(n*n*(level < 6 ? 0.075 : level < 14 ? 0.055 : 0.04));
- while(opened<target&&tries<n*n*8){tries++;const r=1+Math.floor(Math.random()*(n-2)),c=1+Math.floor(Math.random()*(n-2));if(g[r][c]===0)continue;
-  const horiz=g[r][c-1]===0&&g[r][c+1]===0,vert=g[r-1][c]===0&&g[r+1][c]===0;
-  if(horiz||vert){g[r][c]=0;opened++;}
- }
- return g;
-}
-function bfs(start,target){
- const q=[start],parent=new Map([[key(start),null]]),seen=[];
- for(let i=0;i<q.length;i++){const p=q[i],pk=key(p);seen.push(pk);if(same(p,target)){const path=[];let k=pk;while(k!==null){const [r,c]=k.split(',').map(Number);path.push({r,c});k=parent.get(k);}return {path:path.reverse(),visited:seen};}
-  for(const [dr,dc] of dirs){const nr=p.r+dr,nc=p.c+dc,k=`${nr},${nc}`;if(nr<0||nc<0||nr>=size||nc>=size||grid[nr][nc]===1||parent.has(k))continue;parent.set(k,pk);q.push({r:nr,c:nc});}
- }
- return {path:[],visited:seen};
-}
-function farthestFrom(start,exclude=[]){const q=[start],d=new Map([[key(start),0]]);for(let i=0;i<q.length;i++){const p=q[i];for(const [dr,dc] of dirs){const nr=p.r+dr,nc=p.c+dc,k=`${nr},${nc}`;if(nr<0||nc<0||nr>=size||nc>=size||grid[nr][nc]===1||d.has(k))continue;d.set(k,d.get(key(p))+1);q.push({r:nr,c:nc});}}
- return [...d.entries()].filter(([k])=>!exclude.includes(k)).sort((a,b)=>b[1]-a[1]).map(([k])=>{const [r,c]=k.split(',').map(Number);return {r,c};});}
-function newLevel(){
- size=mazeSize();grid=makeMaze(size);player={r:1,c:1};const exit={r:size-2,c:size-2};
- const all=farthestFrom(player,[key(player),key(exit)]);enemyHome={...(all.find(p=>!same(p,exit))||all[0])};enemy={...enemyHome};
- coins.clear();const candidates=farthestFrom(player,[key(player),key(exit),key(enemy)]).filter(p=>!same(p,enemy));const count=Math.min(3+Math.floor((level-1)/5),6);for(let i=0;i<count&&candidates.length;i++){const idx=Math.floor(Math.random()*candidates.length);coins.add(key(candidates.splice(idx,1)[0]));}
- aiVisited.clear();aiPath=[];moves=0;moveBeat=0;aiSteps=0;render();updateUI();$('levelHint').textContent=`You get ${moveFrequency()} player moves before the AI takes one step. Plan your escape!`;
-}
-function fitCanvas(){const dpr=Math.min(window.devicePixelRatio||1,2),rect=canvas.getBoundingClientRect(),cssW=Math.max(260,rect.width),cssH=cssW;canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cell=cssW/size;offsetX=0;offsetY=0;draw();}
-function roundRect(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
-function draw(){if(!grid.length)return;const w=canvas.clientWidth||600,h=w;cell=w/size;ctx.clearRect(0,0,w,h);
- const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#0e1a31');bg.addColorStop(1,'#122744');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- // AI explored search zone
- for(const k of aiVisited){const [r,c]=k.split(',').map(Number);ctx.fillStyle='rgba(159,130,245,.25)';ctx.fillRect(c*cell+1,r*cell+1,cell-2,cell-2);}
- // current planned route
- if(aiPath.length>1){ctx.strokeStyle='rgba(132,116,255,.78)';ctx.lineWidth=Math.max(2,cell*.12);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();aiPath.forEach((p,i)=>{const x=(p.c+.5)*cell,y=(p.r+.5)*cell;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();}
- for(let r=0;r<size;r++)for(let c=0;c<size;c++){const x=c*cell,y=r*cell;if(grid[r][c]===1){roundRect(x+1,y+1,cell-2,cell-2,Math.max(2,cell*.12),'#2b3e60');ctx.strokeStyle='rgba(123,158,207,.08)';ctx.lineWidth=1;ctx.strokeRect(x+1,y+1,cell-2,cell-2);}else{ctx.fillStyle=(r+c)%2?'#142640':'#172b47';ctx.fillRect(x+1,y+1,cell-2,cell-2);}}
- // Exit portal
- const ex=size-2,ey=size-2;ctx.save();ctx.shadowColor='#71e6a4';ctx.shadowBlur=18;roundRect((ex+.13)*cell,(ey+.13)*cell,cell*.74,cell*.74,cell*.19,'#1d9d69');ctx.restore();ctx.fillStyle='#e7fff1';ctx.font=`${cell*.58}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(coins.size===0?'🚪':'🔒',(ex+.5)*cell,(ey+.51)*cell);
- // coins
- for(const k of coins){const [r,c]=k.split(',').map(Number),x=(c+.5)*cell,y=(r+.5)*cell;ctx.save();ctx.shadowColor='#ffd166';ctx.shadowBlur=10;ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(x,y,cell*.23,0,Math.PI*2);ctx.fill();ctx.restore();ctx.fillStyle='#8a5a00';ctx.font=`bold ${cell*.25}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',x,y);}
- // Enemy and player tokens
- drawToken(enemy,'#ff6598','🤖');drawToken(player,'#48caff','🧑');
- // subtle board frame
- ctx.strokeStyle='#53739f';ctx.lineWidth=2;ctx.strokeRect(1,1,w-2,h-2);
-}
-function drawToken(p,color,emoji){const x=(p.c+.5)*cell,y=(p.r+.5)*cell;ctx.save();ctx.shadowColor=color;ctx.shadowBlur=cell*.45;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,cell*.34,0,Math.PI*2);ctx.fill();ctx.restore();ctx.font=`${cell*.53}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,x,y+cell*.015);}
-function updateUI(){ $('levelValue').textContent=String(level).padStart(2,'0')+' / 20';$('scoreValue').textContent=String(score).padStart(4,'0');$('livesValue').textContent=lives>0?'♥ '.repeat(lives).trim():'0';$('timeValue').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('exploredValue').textContent=aiVisited.size;$('distanceValue').textContent=aiPath.length?aiPath.length-1:'—';$('frequencyValue').textContent='Every '+moveFrequency()+' moves';$('coinValue').textContent=(Math.min(3+Math.floor((level-1)/5),6)-coins.size)+' / '+Math.min(3+Math.floor((level-1)/5),6);$('movesValue').textContent=moves;$('bestValue').textContent=best;$('progressBar').style.width=(level-1)/20*100+'%';draw();}
-function say(msg){$('message').textContent=msg;}
-function aiThink(moveEnemy=false){const result=bfs(enemy,player);aiVisited=new Set(result.visited);aiPath=result.path;$('aiState').innerHTML='<span class="ai-pulse"></span>'+ (moveEnemy?'AI recalculated the shortest route.':'AI is predicting your next position.');$('exploredValue').textContent=result.visited.length;$('distanceValue').textContent=result.path.length?result.path.length-1:'—';if(moveEnemy&&result.path.length>1){enemy={...result.path[1]};aiSteps++;}draw();}
-function stopTimers(){clearInterval(timer);clearInterval(enemyTimer);timer=null;enemyTimer=null;}
-function startClock(){stopTimers();timer=setInterval(()=>{if(started&&!paused&&!gameEnded){seconds++;updateUI();}},1000);const chaseDelay=Math.max(520,900-(level-1)*18);enemyTimer=setInterval(()=>{if(started&&!paused&&!gameEnded&&!animating){aiThink(true);if(same(enemy,player)){caught();return;}updateUI();}},chaseDelay);}
-function startGame(){if(gameEnded){restart();return;}if(!started){started=true;paused=false;$('startBtn').textContent='▶ Playing';$('pauseBtn').textContent='Ⅱ Pause';$('aiState').innerHTML='<span class="ai-pulse"></span>AI activated — scanning the maze.';say('The chase has started! Collect the coins and find the exit.');startClock();aiThink(false);return;}if(paused){paused=false;$('pauseBtn').textContent='Ⅱ Pause';say('Game resumed. Keep moving!');$('aiState').innerHTML='<span class="ai-pulse"></span>AI chase resumed.';startClock();}else{pauseGame();}}
-function pauseGame(){if(!started||gameEnded)return;paused=true;stopTimers();$('pauseBtn').textContent='▶ Resume';$('aiState').textContent='AI paused. Resume when ready.';say('Game paused. Take a breath, then resume.');}
-function playTone(freq=480,duration=.07){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}}
-function playerMove(dr,dc){if(!started||paused||gameEnded||!dr&&!dc)return;const now=performance.now();if(now-lastMoveAt<75)return;lastMoveAt=now;const n={r:player.r+dr,c:player.c+dc};if(n.r<0||n.c<0||n.r>=size||n.c>=size||grid[n.r][n.c]===1){playTone(130,.04);return;}player=n;moves++;moveBeat++;
- if(coins.delete(key(player))){score+=10;playTone(720,.09);say('Energy collected! +10 points.');}else playTone(360,.035);
- const exit={r:size-2,c:size-2};if(same(player,enemy)){caught();return;}if(same(player,exit)){if(coins.size===0){finishLevel();return;}say('The exit is locked. Collect every energy coin first!');}
- aiThink(false);
- updateUI();}
-function caught(){if(gameEnded)return;playTone(100,.25);lives--;score=Math.max(0,score-15);updateUI();if(lives<=0){endGame(false);return;}paused=true;stopTimers();$('aiState').textContent='AI caught you this time. Repositioning both players.';say('Caught by the Shadow! One life lost. You get another chance.');setTimeout(()=>{if(gameEnded)return;player={r:1,c:1};const choices=farthestFrom(player,[key(player),key({r:size-2,c:size-2})]);enemyHome={...(choices.find(p=>!same(p,player))||choices[0])};enemy={...enemyHome};moveBeat=0;aiVisited.clear();aiPath=[];paused=false;startClock();$('aiState').innerHTML='<span class="ai-pulse"></span>AI is active again. Try a different route!';draw();updateUI();},950);}
-function finishLevel(){stopTimers();paused=true;score+=50+Math.max(0,90-seconds)*2;best=Math.max(best,score);localStorage.setItem('shadowChaseBest',String(best));updateUI();playTone(850,.18);if(level>=20){endGame(true);return;}modalAction='next';$('modalTitle').textContent='LEVEL '+level+' CLEARED!';$('modalText').textContent='Great escape! You collected every energy coin and reached the exit. Your score is '+score+'. The next level will have a bigger maze and a smarter, faster chase.';$('modalBtn').textContent='Next level';$('overlay').classList.remove('hidden');$('aiState').textContent='Level complete. AI preparing a harder maze.';}
-function endGame(won){modalAction='restart';gameEnded=true;started=false;paused=true;stopTimers();best=Math.max(best,score);localStorage.setItem('shadowChaseBest',String(best));updateUI();$('modalTitle').textContent=won?'🏆 YOU BEAT THE SHADOW!':'GAME OVER';$('modalText').textContent=won?'Amazing, Daksh! You survived all 20 levels and outsmarted the AI Shadow. Final score: '+score+'.':'The AI caught you. Your final score is '+score+'. Try again, learn the maze, and beat the Shadow!';$('modalBtn').textContent=won?'Play again':'Try again';$('overlay').classList.remove('hidden');$('aiState').textContent=won?'Mission complete — human wins!':'AI wins this round. Restart to try again.';}
-function nextLevel(){if(level>=20){endGame(true);return;}modalAction='start';level++;seconds=0;newLevel();started=true;paused=false;gameEnded=false;$('overlay').classList.add('hidden');$('modalTitle').textContent='AI SHADOW CHASE';$('modalBtn').textContent='Start the chase';$('pauseBtn').textContent='Ⅱ Pause';startClock();aiThink(false);say('Level '+level+' begins. The Shadow is getting smarter!');}
-function restart(){modalAction='start';stopTimers();level=1;score=0;lives=3;seconds=0;moves=0;started=false;paused=false;gameEnded=false;moveBeat=0;$('startBtn').textContent='▶ Start game';$('pauseBtn').textContent='Ⅱ Pause';newLevel();$('modalTitle').textContent='AI SHADOW CHASE';$('modalText').textContent='A clever robot is hunting you. Collect every energy coin, find the exit, and survive all 20 levels. The AI uses Breadth-First Search (BFS) to calculate a shortest path to you.';$('modalBtn').textContent='Start the chase';$('overlay').classList.remove('hidden');say('Collect every energy coin, then reach the exit. Watch out for the AI!');}
-function showHelp(){modalAction='help';$('modalTitle').textContent='HOW TO PLAY';$('modalText').textContent='Move with the arrow keys or WASD. On a phone, use the four on-screen arrow buttons. Collect every gold energy coin, then enter the green exit. The pink AI Shadow recalculates a shortest route using BFS pathfinding. Early levels give you more moves between AI turns; later levels become faster. You have three lives.';$('modalBtn').textContent='Got it';$('overlay').classList.remove('hidden');}
-function onModal(){
- if(modalAction==='help'){$('overlay').classList.add('hidden');modalAction='start';return;}
- if(modalAction==='next'){nextLevel();return;}
- if(modalAction==='restart'||gameEnded){restart();return;}
- $('overlay').classList.add('hidden');
- startGame();
-}
-$('modalBtn').addEventListener('click',onModal);$('startBtn').addEventListener('click',startGame);$('pauseBtn').addEventListener('click',()=>{if(paused){startGame();}else pauseGame();});$('newBtn').addEventListener('click',restart);$('helpBtn').addEventListener('click',showHelp);$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off';if(soundOn)playTone(600,.06);});
-document.querySelectorAll('[data-move]').forEach(btn=>{const d={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]}[btn.dataset.move];btn.addEventListener('pointerdown',e=>{e.preventDefault();playerMove(...d);});});
-document.addEventListener('keydown',e=>{const map={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],w:[-1,0],s:[1,0],a:[0,-1],d:[0,1]};if(map[e.key]){e.preventDefault();playerMove(...map[e.key]);}if(e.key===' '){e.preventDefault();if(started)pauseGame();}});
-window.addEventListener('resize',()=>{fitCanvas();});
-newLevel();fitCanvas();
-})();
-</script>
+
+    <header>
+        <div class="brand">
+            <img src="logo.png" alt="AI Shadow Chase Logo">
+            AI SHADOW CHASE
+        </div>
+        <span>BY DAKSH</span>
+    </header>
+
+    <section class="hero">
+        <div class="tag">WELCOME TO THE AI CHALLENGE</div>
+
+        <h1>CAN YOU ESCAPE<br><span>THE AI SHADOW?</span></h1>
+
+        <p>
+            Enter the maze, collect your coins and escape the
+            intelligent AI before it catches you. Your adventure
+            starts here!
+        </p>
+
+        <a href="game/index.html"class="play-button">PLAY GAME</a>
+    </section>
+
+    <section class="features">
+        <h2>THE GAME FEATURES</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>AI CHASER</h3>
+                <p>A smart AI enemy that follows your moves through the maze.</p>
+            </div>
+
+            <div class="card">
+                <h3>20 LEVELS</h3>
+                <p>Take on exciting challenges and test your escape skills.</p>
+            </div>
+
+            <div class="card">
+                <h3>COLLECT COINS</h3>
+                <p>Collect coins, avoid the AI and reach the exit.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        AI Shadow Chase by Daksh | Made with creativity
+    </footer>
+
 </body>
 </html>
